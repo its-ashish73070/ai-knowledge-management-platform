@@ -1,15 +1,35 @@
+
 import React from 'react'
 
-const Sidebar = () => {
+type SidebarProps = {
+  activePage: string
+  onNavigate: (page: string) => void
+}
+
+const Sidebar = ({ activePage, onNavigate }: SidebarProps) => {
+
+  const menuItems = [
+    'Dashboard',
+    'My Documents',
+    'AI Assistant',
+    'Settings'
+  ]
+
   return (
-    <div className='sidebar'>
-        <h2>Knowledge AI</h2>
-        <nav>
-            <p>Dashboard</p>
-            <p>My Documents</p>
-            <p>AI Assistant</p>
-            <p>Settings</p>
-        </nav>
+    <div className="sidebar">
+      <h2>Knowledge AI</h2>
+
+      <nav>
+        {menuItems.map((item) => (
+          <p
+            key={item}
+            className={activePage === item ? 'active' : ''}
+            onClick={() => onNavigate(item)}
+          >
+            {item}
+          </p>
+        ))}
+      </nav>
     </div>
   )
 }

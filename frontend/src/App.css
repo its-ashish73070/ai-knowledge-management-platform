@@ -123,3 +123,22 @@
   border-radius: 8px;
   cursor: pointer;
 }
+
+
+
+
+.sidebar nav p {
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar nav p:hover {
+  background-color: #334155;
+}
+
+.sidebar nav p.active {
+  background-color: #2563eb;
+  color: white;
+}
