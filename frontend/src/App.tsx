@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './App.css'
 import Welcome from './components/Welcome'
 import Sidebar from './components/Sidebar'
@@ -12,7 +12,46 @@ const App = () => {
 
   const [documents, setDocuments] = useState<
     { id: number; name: string; size: number }[]
-  >([])
+  >(() => {
+    try {
+      const savedDocuments = localStorage.getItem('documents')
+
+      if (savedDocuments) {
+        const parsedDocuments = JSON.parse(savedDocuments)
+
+        if (Array.isArray(parsedDocuments)) {
+          return parsedDocuments
+        }
+      }
+    } catch (error) {
+      console.error('Error loading documents:', error)
+      localStorage.removeItem('documents')
+    }
+
+    return []
+  })
+
+
+  useEffect(() => {
+    try {
+      const savedDocuments = localStorage.getItem('documents')
+
+      if (savedDocuments) {
+        const parsedDocuments = JSON.parse(savedDocuments)
+
+        if (Array.isArray(parsedDocuments)) {
+          setDocuments(parsedDocuments)
+        }
+      }
+    } catch (error) {
+      console.error('Error loading documents:', error)
+      localStorage.removeItem('documents')
+    }
+  }, [])
+
+  useEffect(() => {
+    localStorage.setItem('documents', JSON.stringify(documents))
+  }, [documents])
 
   const handleUpload = () => {
     if (!selectedFile) {
