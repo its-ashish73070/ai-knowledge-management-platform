@@ -6,6 +6,7 @@ type SidebarProps = {
   onNavigate: (page: string) => void
 }
 
+
 const Sidebar = ({ activePage, onNavigate }: SidebarProps) => {
 
   const menuItems = [

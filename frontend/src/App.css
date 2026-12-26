@@ -1,100 +1,90 @@
 
+/* Main App Layout */
 .app {
-  min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background-color: #f1f5f9;
+  min-height: 100vh;
+  align-items: stretch;
+  background-color: #f5f5f5;
   font-family: Arial, sans-serif;
 }
 
-.app h1 {
-  color: #1e293b;
-  font-size: 36px;
-}
-
-.app p {
-  color: #64748b;
-  font-size: 18px;
-}
-
-.app button {
-  background-color: #2563eb;
-  color: white;
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-
-
-/* Sidebar Styling */
+/* Sidebar */
 .sidebar {
   width: 220px;
   min-height: 100vh;
-  background-color: #1e293b;
+  background-color: #111111;
   color: white;
   padding: 20px;
   box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .sidebar h2 {
   font-size: 22px;
   margin-bottom: 35px;
+  color: #ffffff;
 }
 
 .sidebar nav p {
   padding: 12px;
   cursor: pointer;
   border-radius: 6px;
+  color: #d4d4d4;
+  transition: background-color 0.2s ease;
 }
 
 .sidebar nav p:hover {
-  background-color: #334155;
+  background-color: #333333;
+  color: white;
 }
 
-
-.app {
-  display: flex;
-  min-height: 100vh;
-  align-items: stretch;
+.sidebar nav p.active {
+  background-color: #404040;
+  color: white;
 }
 
+/* Main Content */
 .main-content {
   flex: 1;
+  min-width: 0;
   padding: 35px;
-  background-color: #f1f5f9;
+  background-color: #f5f5f5;
 }
 
+.main-content > h1 {
+  color: #111111;
+  font-size: 32px;
+  margin-top: 0;
+}
+
+/* Document Card */
 .document-card {
-  background-color: white;
+  background-color: #ffffff;
   padding: 25px;
   margin-top: 25px;
-  width: 280px;
+  max-width: 400px;
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .document-card h3 {
-  color: #64748b;
+  color: #555555;
 }
 
 .document-card h1 {
-  color: #2563eb;
+  color: #111111;
   font-size: 36px;
   margin: 10px 0;
 }
 
 .document-card p {
-  color: #94a3b8;
+  color: #777777;
   font-size: 14px;
 }
 
-
+/* Upload Section */
 .upload-section {
-  background-color: white;
+  background-color: #ffffff;
   padding: 25px;
   margin-top: 25px;
   border-radius: 12px;
@@ -102,43 +92,101 @@
 }
 
 .upload-section h2 {
-  color: #1e293b;
+  color: #111111;
 }
 
 .upload-section p {
-  color: #64748b;
+  color: #666666;
   margin-bottom: 20px;
 }
 
 .upload-section input {
   display: block;
   margin-bottom: 20px;
+  max-width: 100%;
 }
 
-.upload-section button {
-  background-color: #2563eb;
-  color: white;
+/* Buttons */
+button {
+  background-color: #111111;
+  color: #ffffff;
   padding: 12px 20px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-}
-
-
-
-
-.sidebar nav p {
-  padding: 12px;
-  cursor: pointer;
-  border-radius: 6px;
   transition: background-color 0.2s ease;
 }
 
-.sidebar nav p:hover {
-  background-color: #334155;
+button:hover {
+  background-color: #404040;
 }
 
-.sidebar nav p.active {
-  background-color: #2563eb;
+/* My Documents Page */
+.documents-page {
+  margin-top: 20px;
+}
+
+.documents-page h2 {
+  color: #111111;
+  margin-bottom: 20px;
+}
+
+.documents-page > p {
+  color: #666666;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Individual Document */
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background-color: #ffffff;
+  padding: 18px 22px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.document-item h3 {
+  color: #111111;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.document-item p {
+  color: #777777;
+  margin: 0;
+  font-size: 14px;
+}
+
+.document-item button {
+  background-color: #333333;
   color: white;
+  padding: 9px 16px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.document-item button:hover {
+  background-color: #555555;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+  .sidebar {
+    width: 150px;
+    padding: 12px;
+  }
+
+  .main-content {
+    padding: 18px;
+  }
+
+  .document-item {
+    padding: 14px;
+  }
 }
