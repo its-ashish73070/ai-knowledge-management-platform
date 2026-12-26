@@ -4,6 +4,7 @@ import './App.css'
 import Welcome from './components/Welcome'
 import Sidebar from './components/Sidebar'
 import Documents from './components/Documents'
+import Chat from './components/Chat'
 
 const App = () => {
   const [activePage, setActivePage] = useState('Dashboard')
@@ -122,10 +123,7 @@ const App = () => {
         )}
 
         {activePage === 'AI Assistant' && (
-          <div>
-            <h2>AI Assistant</h2>
-            <p>Your AI Assistant will be available here soon.</p>
-          </div>
+          <Chat />
         )}
 
         {activePage === 'Settings' && (
