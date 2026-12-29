@@ -5,6 +5,7 @@ import Welcome from './components/Welcome'
 import Sidebar from './components/Sidebar'
 import Documents from './components/Documents'
 import Chat from './components/Chat'
+import Settings from './components/Settings'
 
 const App = () => {
   const [activePage, setActivePage] = useState('Dashboard')
@@ -30,24 +31,6 @@ const App = () => {
 
     return []
   })
-
-
-  useEffect(() => {
-    try {
-      const savedDocuments = localStorage.getItem('documents')
-
-      if (savedDocuments) {
-        const parsedDocuments = JSON.parse(savedDocuments)
-
-        if (Array.isArray(parsedDocuments)) {
-          setDocuments(parsedDocuments)
-        }
-      }
-    } catch (error) {
-      console.error('Error loading documents:', error)
-      localStorage.removeItem('documents')
-    }
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('documents', JSON.stringify(documents))
@@ -166,10 +149,7 @@ const App = () => {
         )}
 
         {activePage === 'Settings' && (
-          <div>
-            <h2>Settings</h2>
-            <p>Platform settings will be available here soon.</p>
-          </div>
+          <Settings />
         )}
       </div>
     </div>
