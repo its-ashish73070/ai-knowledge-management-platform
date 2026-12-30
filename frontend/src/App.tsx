@@ -6,6 +6,8 @@ import Sidebar from './components/Sidebar'
 import Documents from './components/Documents'
 import Chat from './components/Chat'
 import Settings from './components/Settings'
+import { saveDocument, deleteDocument } from './utils/storage'
+
 
 const App = () => {
   const [activePage, setActivePage] = useState('Dashboard')
@@ -36,27 +38,43 @@ const App = () => {
     localStorage.setItem('documents', JSON.stringify(documents))
   }, [documents])
 
-  const handleUpload = () => {
+const handleUpload = async () => {
     if (!selectedFile) {
-      alert('Please select a document first.')
-      return
+        alert('Please select a document first.')
+        return
     }
 
     const newDocument = {
-      id: Date.now(),
-      name: selectedFile.name,
-      size: selectedFile.size
+        id: Date.now(),
+        name: selectedFile.name,
+        size: selectedFile.size
     }
 
-    setDocuments([...documents, newDocument])
-    setSelectedFile(null)
+    try {
+        await saveDocument(newDocument.id, selectedFile)
 
-    alert('Document added successfully!')
-  }
+        setDocuments([...documents, newDocument])
+        setSelectedFile(null)
 
-  const handleDeleteDocument = (id: number) => {
-    setDocuments(documents.filter((doc) => doc.id !== id))
-  }
+        alert('Document uploaded successfully!')
+    } catch (error) {
+        console.error('Error uploading document:', error)
+        alert('Document upload failed. Please try again.')
+    }
+}
+
+const handleDeleteDocument = async (id: number) => {
+    try {
+        await deleteDocument(id)
+
+        setDocuments((previousDocuments) =>
+            previousDocuments.filter((doc) => doc.id !== id)
+        )
+    } catch (error) {
+        console.error('Error deleting document:', error)
+        alert('Could not delete the document. Please try again.')
+    }
+}
 
   return (
     <div className="app">

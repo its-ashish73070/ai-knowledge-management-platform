@@ -415,3 +415,44 @@ button:hover {
     max-width: 100%;
   }
 }
+
+
+.preview-modal {
+    margin-top: 25px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.preview-header h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.preview-header button {
+    padding: 10px 16px;
+    background: #222222;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.preview-header button:hover {
+    background: #444444;
+}
+
+.preview-modal iframe {
+    display: block;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
